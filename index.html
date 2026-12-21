@@ -1,835 +1,1138 @@
+
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Molta Pizza</title>
-
-    <style>
-
-        /* =========================
-           FUENTES
-        ========================= */
-
-        @font-face {
-            font-family: 'PP Nikkei Journal';
-            src: url('fonts/PPNikkeiJournal-Regular.woff') format('woff');
-            font-weight: 400;
-            font-style: normal;
-        }
-
-        @font-face {
-            font-family: 'PP Nikkei Journal';
-            src: url('fonts/PPNikkeiJournal-RegularItalic.woff') format('woff');
-            font-weight: 400;
-            font-style: italic;
-        }
-
-        @font-face {
-            font-family: 'PP Nikkei Journal';
-            src: url('fonts/PPNikkeiJournal-Light.woff') format('woff');
-            font-weight: 300;
-            font-style: normal;
-        }
-
-        @font-face {
-            font-family: 'PP Nikkei Journal';
-            src: url('fonts/PPNikkeiJournal-LightItalic.woff') format('woff');
-            font-weight: 300;
-            font-style: italic;
-        }
-
-
-        /* =========================
-           VARIABLES
-        ========================= */
-
-        :root {
-            --amarillo: #FFDE00;
-            --negro: #000000;
-            --header-height: 95px;
-        }
-
-
-        /* =========================
-           CONFIGURACIÓN GENERAL
-        ========================= */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--amarillo);
-            color: var(--negro);
-
-            font-family: 'PP Nikkei Journal', sans-serif;
-            font-weight: 400;
-
-            min-height: 100vh;
-        }
-
-
-        /* =========================
-           CABECERA Y LOGOTIPO
-        ========================= */
-
-        .header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-
-            height: var(--header-height);
-            width: 100%;
-
-            background-color: var(--amarillo);
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            padding: 8px 20px;
-        }
-
-        .logo {
-            display: block;
-
-            width: 100%;
-            max-width: 500px;
-            max-height: 85px;
-
-            object-fit: contain;
-        }
-
-
-        /* =========================
-           LANDING Y BOTONES
-        ========================= */
-
-        .landing {
-            min-height: auto;
-
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-
-            padding: 15px 20px 20px;
-            gap: 10px;
-        }
-
-        .landing-button {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            width: 100%;
-            max-width: 420px;
-            min-height: 58px;
-
-            background-color: var(--negro);
-            color: var(--amarillo);
-
-            border: none;
-            border-radius: 0;
-
-            font-family: 'PP Nikkei Journal', sans-serif;
-            font-size: 20px;
-            font-weight: 400;
-
-            text-decoration: none;
-            cursor: pointer;
-
-            transition: opacity 0.2s ease;
-        }
-
-        .landing-button:hover {
-            opacity: 0.8;
-        }
-
-
-        /* =========================
-           HORARIO
-        ========================= */
-
-        .horario {
-            width: 100%;
-            max-width: 600px;
-
-            margin: 0 auto;
-            padding: 10px 25px 35px;
-
-            text-align: center;
-        }
-
-        .horario h2 {
-            font-size: 23px;
-            font-weight: 400;
-
-            margin-bottom: 15px;
-        }
-
-        .horario p {
-            font-size: 16px;
-            font-weight: 300;
-
-            line-height: 1.7;
-        }
-
-        .horario .nota {
-            margin-top: 15px;
-        }
-
-        .horario .consumicion {
-            margin-top: 25px;
-
-            font-weight: 400;
-            font-size: 15px;
-        }
-
-
-        /* =========================
-           CARTA
-        ========================= */
-
-        .carta {
-            width: 100%;
-            max-width: 850px;
-
-            margin: 0 auto;
-            padding: 0 25px 80px;
-
-            scroll-margin-top: calc(var(--header-height) + 10px);
-        }
-
-
-        /* =========================
-           PESTAÑAS DE NAVEGACIÓN
-        ========================= */
-
-        .menu-tabs {
-            position: sticky;
-            top: var(--header-height);
-            z-index: 900;
-
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-
-            background-color: var(--amarillo);
-
-            border-top: 1px solid var(--negro);
-            border-bottom: 1px solid var(--negro);
-
-            margin-bottom: 35px;
-        }
-
-        .tab-button {
-            background: transparent;
-            border: none;
-
-            padding: 16px 5px;
-
-            color: var(--negro);
-
-            font-family: 'PP Nikkei Journal', sans-serif;
-            font-size: 15px;
-            font-weight: 300;
-
-            cursor: pointer;
-        }
-
-        .tab-button.active {
-            font-weight: 400;
-            text-decoration: underline;
-            text-underline-offset: 5px;
-        }
-
-
-        /* =========================
-           SECCIONES DE LA CARTA
-        ========================= */
-
-        .menu-section {
-            display: none;
-        }
-
-        .menu-section.active {
-            display: block;
-        }
-
-        .section-title {
-            font-size: 32px;
-            font-weight: 400;
-
-            margin-bottom: 30px;
-        }
-
-
-        /* =========================
-           PRODUCTOS
-        ========================= */
-
-        .product {
-            margin-bottom: 27px;
-        }
-
-        .product-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-
-            gap: 15px;
-        }
-
-        .product-name {
-            font-size: 19px;
-            font-weight: 400;
-        }
-
-        .product-price {
-            font-size: 19px;
-            font-weight: 400;
-
-            white-space: nowrap;
-        }
-
-        .product-description {
-            margin-top: 5px;
-
-            font-size: 16px;
-            font-weight: 300;
-            font-style: italic;
-
-            line-height: 1.5;
-        }
-
-
-        /* =========================
-           RESPONSIVE - MÓVIL
-        ========================= */
-
-        @media (max-width: 600px) {
-
-            :root {
-                --header-height: 85px;
-            }
-
-            .header {
-                padding: 8px 15px;
-            }
-
-            .logo {
-                max-width: 350px;
-                max-height: 68px;
-            }
-
-            .landing {
-                padding: 15px 20px 15px;
-                gap: 10px;
-            }
-
-            .landing-button {
-                max-width: 100%;
-                min-height: 55px;
-                font-size: 18px;
-            }
-
-            .horario {
-                padding: 10px 18px 30px;
-            }
-
-            .horario p {
-                font-size: 14px;
-            }
-
-            .carta {
-                padding-left: 18px;
-                padding-right: 18px;
-            }
-
-            .menu-tabs {
-                margin-left: -18px;
-                margin-right: -18px;
-            }
-
-            .tab-button {
-                font-size: 12px;
-                padding: 15px 2px;
-            }
-
-            .section-title {
-                font-size: 28px;
-            }
-
-            .product-name,
-            .product-price {
-                font-size: 17px;
-            }
-
-            .product-description {
-                font-size: 15px;
-            }
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moltapizza</title>
+
+<style>
+@font-face {
+    font-family: 'PP Nikkei Journal';
+    src: url('fonts/PPNikkeiJournal-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'PP Nikkei Journal';
+    src: url('fonts/PPNikkeiJournal-RegularItalic.woff') format('woff');
+    font-weight: 400;
+    font-style: italic;
+}
+@font-face {
+    font-family: 'PP Nikkei Journal';
+    src: url('fonts/PPNikkeiJournal-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'PP Nikkei Journal';
+    src: url('fonts/PPNikkeiJournal-LightItalic.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+}
+
+:root {
+    --amarillo: #FFDE00;
+    --negro: #000000;
+    --header-height: 95px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--amarillo);
+    color: var(--negro);
+    font-family: 'PP Nikkei Journal', sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+}
+
+/* CABECERA */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: var(--header-height);
+    width: 100%;
+    background-color: var(--amarillo);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 20px;
+}
+
+.logo {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    max-height: 85px;
+    object-fit: contain;
+}
+
+/* LANDING */
+
+.landing {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 20px 20px;
+    gap: 10px;
+}
+
+.landing-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 420px;
+    min-height: 58px;
+    background-color: var(--negro);
+    color: var(--amarillo);
+    border: none;
+    border-radius: 0;
+    font-family: 'PP Nikkei Journal', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.landing-button:hover {
+    opacity: 0.8;
+}
+
+/* HORARIO */
+
+.horario {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 10px 25px 35px;
+    text-align: center;
+}
+
+.horario h2 {
+    font-size: 23px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.horario p {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.7;
+}
+
+.horario .nota {
+    margin-top: 15px;
+}
+
+.horario .consumicion {
+    margin-top: 25px;
+    font-weight: 400;
+    font-size: 15px;
+}
+
+/* CARTA */
+
+.carta {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 25px 80px;
+    scroll-margin-top: calc(var(--header-height) + 10px);
+}
+
+/* PESTAÑAS */
+
+.menu-tabs {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 900;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background-color: var(--amarillo);
+    border-top: 1px solid var(--negro);
+    border-bottom: 1px solid var(--negro);
+    margin-bottom: 35px;
+}
+
+.tab-button {
+    background: transparent;
+    border: none;
+    padding: 16px 5px;
+    color: var(--negro);
+    font-family: 'PP Nikkei Journal', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    cursor: pointer;
+}
+
+.tab-button.active {
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+/* SECCIONES */
+
+.menu-section {
+    display: none;
+}
+
+.menu-section.active {
+    display: block;
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+/* PRODUCTOS */
+
+.product {
+    margin-bottom: 27px;
+}
+
+.product-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 15px;
+}
+
+.product-name {
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.product-price {
+    font-size: 19px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.product-description {
+    margin-top: 5px;
+    font-size: 16px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.product-allergens {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.4;
+}
+
+/* LEYENDA DE ALÉRGENOS */
+
+.allergen-legend {
+    margin-top: 55px;
+    padding-top: 25px;
+    border-top: 1px solid var(--negro);
+}
+
+.allergen-legend h2 {
+    font-size: 23px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.allergen-legend p {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+.box-note {
+    margin-top: 25px;
+    font-size: 14px;
+    font-weight: 300;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    :root {
+        --header-height: 85px;
+    }
+
+    .header {
+        padding: 8px 15px;
+    }
+
+    .logo {
+        max-width: 350px;
+        max-height: 68px;
+    }
+
+    .landing {
+        padding: 15px 20px 15px;
+        gap: 10px;
+    }
+
+    .landing-button {
+        max-width: 100%;
+        min-height: 55px;
+        font-size: 18px;
+    }
+
+    .horario {
+        padding: 10px 18px 30px;
+    }
+
+    .horario p {
+        font-size: 14px;
+    }
+
+    .carta {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .menu-tabs {
+        margin-left: -18px;
+        margin-right: -18px;
+    }
+
+    .tab-button {
+        font-size: 11px;
+        padding: 15px 2px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .product-name,
+    .product-price {
+        font-size: 17px;
+    }
+
+    .product-description {
+        font-size: 15px;
+    }
+
+    .product-allergens {
+        font-size: 12px;
+    }
+
+    .allergen-legend p {
+        font-size: 13px;
+    }
+}
+</style>
 </head>
-
 
 <body>
 
+<!-- CABECERA -->
 
-    <!-- =========================
-         CABECERA
-    ========================= -->
+<header class="header">
+    <img src="images/logo.png" alt="Moltapizza" class="logo">
+</header>
 
-    <header class="header">
+<!-- LANDING -->
 
-        <img
-            src="images/logo.png"
-            alt="Molta Pizza"
-            class="logo"
-        >
+<section class="landing">
+    <a href="#carta" class="landing-button">CARTA</a>
+    <a href="tel:+34611188545" class="landing-button">LLÁMANOS</a>
+    <a href="https://wa.me/34611188545"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="landing-button">WHATSAPP</a>
+</section>
 
-    </header>
+<!-- HORARIO -->
 
+<section class="horario">
+    <h2>HORARIO</h2>
 
-    <!-- =========================
-         LANDING
-    ========================= -->
+    <p>
+        VIERNES: 19,00h* - 23,00*h<br>
+        SÁBADO: 12,30*h - 15,30*h y 19,00h* - 00,00h<br>
+        DOMINGO: 12,30*h - 15:30*h y 19,00h* - 22,00h
+    </p>
 
-    <section class="landing">
+    <p class="nota">
+        *apertura cocina: 13,00 / 20,00<br>
+        *cierre de cocina 15,00 / 22,30
+    </p>
 
-        <a href="#carta" class="landing-button">
-            CARTA
-        </a>
+    <p class="consumicion">
+        Consumición mínima de un plato (entrante o pizza)
+        y una bebida por persona.
+    </p>
+</section>
 
-        <a
-            href="tel:+34611188545"
-            class="landing-button"
-        >
-            LLÁMANOS
-        </a>
+<!-- CARTA -->
 
-        <a
-            href="https://wa.me/34611188545"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="landing-button"
-        >
-            WHATSAPP
-        </a>
+<main class="carta" id="carta">
+
+    <!-- PESTAÑAS -->
+
+    <nav class="menu-tabs" role="tablist">
+
+        <button class="tab-button active" role="tab"
+            aria-selected="true" aria-controls="entrantes"
+            id="tab-entrantes" data-tab="entrantes">
+            Entrantes
+        </button>
+
+        <button class="tab-button" role="tab"
+            aria-selected="false" aria-controls="pizzas"
+            id="tab-pizzas" data-tab="pizzas">
+            Pizzas
+        </button>
+
+        <button class="tab-button" role="tab"
+            aria-selected="false" aria-controls="postres"
+            id="tab-postres" data-tab="postres">
+            Postres caseros
+        </button>
+
+        <button class="tab-button" role="tab"
+            aria-selected="false" aria-controls="bebidas"
+            id="tab-bebidas" data-tab="bebidas">
+            Bebidas propias
+        </button>
+
+        <button class="tab-button" role="tab"
+            aria-selected="false" aria-controls="vinos"
+            id="tab-vinos" data-tab="vinos">
+            Vinos
+        </button>
+
+    </nav>
+
+    <!-- ENTRANTES -->
+
+    <section class="menu-section active" id="entrantes"
+        role="tabpanel" aria-labelledby="tab-entrantes">
+
+        <h2 class="section-title">Entrantes</h2>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Tabla de embutidos</h3>
+                <span class="product-price">14,90 €</span>
+            </div>
+            <p class="product-description">Spianata, mortadela siciliana y serrano Duroc acompañado de pan casero</p>
+            <p class="product-allergens">Alérgenos: 1 (pan)</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Bocaditos de pan de pizza con salsas</h3>
+                <span class="product-price">8,90 €</span>
+            </div>
+            <p class="product-description">Pesto clásico, pesto rojo y salsa arrabiata de tomate</p>
+            <p class="product-allergens">Alérgenos: 1, 7 y 8</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Burrata al pesto</h3>
+                <span class="product-price">11,90 €</span>
+            </div>
+            <p class="product-description">Burrata acompañada de tomate, rúcula, salsa pesto y pistachos</p>
+            <p class="product-allergens">Alérgenos: 7 y 8</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Carpaccio de tomate y anchoas</h3>
+                <span class="product-price">11,90 €</span>
+            </div>
+            <p class="product-description">Finas láminas de tomate, anchoas, rúcula, alcaparras y queso parmesano</p>
+            <p class="product-allergens">Alérgenos: 4 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Patatas Moltapizza</h3>
+                <span class="product-price">6,90 €</span>
+            </div>
+            <p class="product-description">Patatas con nuestra salsa kimchi</p>
+            <p class="product-allergens">Alérgenos: 3, 4, 6 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Patatas con bacon y queso fundido</h3>
+                <span class="product-price">9,90 €</span>
+            </div>
+            <p class="product-description">Patatas gajo con bacon, nata y mix de quesos fundidos al horno (plato no modificable)</p>
+            <p class="product-allergens">Alérgenos: 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Tiras de pollo cajún</h3>
+                <span class="product-price">7,90 €</span>
+            </div>
+            <p class="product-description">Tiras de pollo rebozadas y marinadas al estilo cajún</p>
+            <p class="product-allergens">Alérgenos: 1</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Tempura de berenjena con miel</h3>
+                <span class="product-price">7,90 €</span>
+            </div>
+            <p class="product-allergens">Alérgenos: 1</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Ensaladilla rusa</h3>
+                <span class="product-price">6,50 €</span>
+            </div>
+            <p class="product-allergens">Alérgenos: 2, 3 y 6</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Batatas</h3>
+                <span class="product-price">7,20 €</span>
+            </div>
+            <p class="product-description">Bastones de boniato</p>
+            <p class="product-allergens">Alérgenos: 1</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Queso provolone</h3>
+                <span class="product-price">7,90 €</span>
+            </div>
+            <p class="product-description">Queso provolone gratinado con base de tomate acompañado de pan tostado</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Tequeños</h3>
+                <span class="product-price">6,90 €</span>
+            </div>
+            <p class="product-description">4 unidades, unidad extra 1,90</p>
+            <p class="product-allergens">Alérgenos: 1, 3 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Jalapeños</h3>
+                <span class="product-price">6,90 €</span>
+            </div>
+            <p class="product-description">Jalapeños rebozados rellenos de queso cheddar. 4 unidades, extra 1,90</p>
+            <p class="product-allergens">Alérgenos: 1, 3 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Aros de cebolla</h3>
+                <span class="product-price">6,90 €</span>
+            </div>
+            <p class="product-description">También disponibles en versión picante</p>
+            <p class="product-allergens">Alérgenos: 1</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Croquetón de pollo</h3>
+                <span class="product-price">7,90 €</span>
+            </div>
+            <p class="product-description">4 unidades, extra 2,90 (mínimo 2 unidades)</p>
+            <p class="product-allergens">Alérgenos: 1, 7 y 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Croquetas de jamón ibérico</h3>
+                <span class="product-price">7,90 €</span>
+            </div>
+            <p class="product-description">5 unidades, extra 1,90 (mínimo 2 unidades)</p>
+            <p class="product-allergens">Alérgenos: 1, 7 y 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Lasaña boloñesa</h3>
+                <span class="product-price">9,90 €</span>
+            </div>
+            <p class="product-allergens">Alérgenos: 1, 3, 7 y 9</p>
+        </article>
 
     </section>
 
+    <!-- PIZZAS -->
 
-    <!-- =========================
-         HORARIO
-    ========================= -->
+    <section class="menu-section" id="pizzas"
+        role="tabpanel" aria-labelledby="tab-pizzas" hidden>
 
-    <section class="horario">
+        <h2 class="section-title">Pizzas</h2>
 
-        <h2>HORARIO</h2>
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Margarita</h3>
+                <span class="product-price">6,90 €</span>
+            </div>
+            <p class="product-description">tomate y mozzarella</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">York</h3>
+                <span class="product-price">7,50 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella y jamón york</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Bacon</h3>
+                <span class="product-price">7,50 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella y bacon</p>
+            <p class="product-allergens">Alérgenos: 1, 6 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Cebolla</h3>
+                <span class="product-price">7,50 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, queso emmental y cebolla</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Caprichosa</h3>
+                <span class="product-price">7,70 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, jamón york y champiñones</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Vegetal</h3>
+                <span class="product-price">7,70 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, champiñones, pimiento, calabacín, cebolla y aceitunas</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Spinaci</h3>
+                <span class="product-price">8,60 €</span>
+            </div>
+            <p class="product-description">nata, mozzarella, espinacas, queso de cabra y nueces</p>
+            <p class="product-allergens">Alérgenos: 1, 7 y 8</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Campesina</h3>
+                <span class="product-price">7,90 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, longaniza y huevo</p>
+            <p class="product-allergens">Alérgenos: 1, 3 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Atún</h3>
+                <span class="product-price">7,90 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, atún, cebolla y aceitunas</p>
+            <p class="product-allergens">Alérgenos: 1, 4 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Napolitana</h3>
+                <span class="product-price">7,90 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, anchoas y aceitunas</p>
+            <p class="product-allergens">Alérgenos: 1, 4 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Cuatro estaciones</h3>
+                <span class="product-price">7,90 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, jamón york, pimiento, champiñones, alcachofa y aceitunas</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Pesto</h3>
+                <span class="product-price">8,20 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, salsa pesto, rúcula y queso parmesano</p>
+            <p class="product-allergens">Alérgenos: 1, 7 y 8</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Suprema</h3>
+                <span class="product-price">7,90 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, pollo cajún, champiñones, pimiento y maíz</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Cuatro quesos</h3>
+                <span class="product-price">8,20 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, emmental, gouda y brie</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Tejana</h3>
+                <span class="product-price">8,50 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, bacon, pollo cajún, cebolla, jalapeños y salsa barbacoa</p>
+            <p class="product-allergens">Alérgenos: 1, 7 y 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Carbonara</h3>
+                <span class="product-price">8,50 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, bacon, champiñones, cebolla, nata y aceitunas</p>
+            <p class="product-allergens">Alérgenos: 1, 6 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Barbacoa</h3>
+                <span class="product-price">8,50 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, carne de cerdo y ternera, champiñones, salsa barbacoa y aceitunas</p>
+            <p class="product-allergens">Alérgenos: 1, 7 y 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Tropical</h3>
+                <span class="product-price">8,50 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, bacon, piña y dátiles</p>
+            <p class="product-allergens">Alérgenos: 1, 6, 7 y 8</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Picanti</h3>
+                <span class="product-price">8,50 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, salsiccia picante siciliana (chorizo picante italiano), jalapeños y cebolla</p>
+            <p class="product-allergens">Alérgenos: 1, 7 y 8</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Moltapizza</h3>
+                <span class="product-price">8,50 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, longaniza, morcilla, cebolla, calabacín y rodajas de tomate</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Mallorquina</h3>
+                <span class="product-price">8,50 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, sobrasada ibérica, cebolla y miel</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Capra</h3>
+                <span class="product-price">8,50 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, queso de cabra y cebolla caramelizada</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Gorgo</h3>
+                <span class="product-price">8,90 €</span>
+            </div>
+            <p class="product-description">nata, mozzarella, queso gorgonzola, láminas de pera y nueces</p>
+            <p class="product-allergens">Alérgenos: 1, 7 y 8</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Trufadela</h3>
+                <span class="product-price">8,90 €</span>
+            </div>
+            <p class="product-description">nata, mozzarella, mortadela italiana, pistacho y aceite trufado</p>
+            <p class="product-allergens">Alérgenos: 1, 7 y 8</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Serrano</h3>
+                <span class="product-price">8,90 €</span>
+            </div>
+            <p class="product-description">tomate, mozzarella, jamón serrano Duroc y queso parmesano</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Ingrediente extra</h3>
+                <span class="product-price">1,20 €</span>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- POSTRES CASEROS -->
+
+    <section class="menu-section" id="postres"
+        role="tabpanel" aria-labelledby="tab-postres" hidden>
+
+        <h2 class="section-title">Postres caseros</h2>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Tarta de Lotus</h3>
+                <span class="product-price">5,20 €</span>
+            </div>
+            <p class="product-description">Cremosa tarta con galleta Lotus</p>
+            <p class="product-allergens">Alérgenos: 1, 3, 6 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Tarta de Nutella</h3>
+                <span class="product-price">5,20 €</span>
+            </div>
+            <p class="product-description">Tarta cremosa de Nutella</p>
+            <p class="product-allergens">Alérgenos: 1, 3, 6 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Brownie</h3>
+                <span class="product-price">5,20 €</span>
+            </div>
+            <p class="product-description">Jugoso bizcocho de chocolate caliente acompañado de helado</p>
+            <p class="product-allergens">Alérgenos: 1, 3, 7 y 8</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Tarta de queso al horno</h3>
+                <span class="product-price">5,20 €</span>
+            </div>
+            <p class="product-description">Cheesecake, la de verdad. Nunca habrás probado una igual</p>
+            <p class="product-allergens">Alérgenos: 1, 3 y 7</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Banoffee pie</h3>
+                <span class="product-price">5,20 €</span>
+            </div>
+            <p class="product-description">Receta tradicional inglesa sobre una base de galleta con dulce de leche, plátano y una deliciosa capa de nata montada</p>
+            <p class="product-allergens">Alérgenos: 1 y 7</p>
+        </article>
+
+    </section>
+
+    <!-- BEBIDAS PROPIAS -->
+
+    <section class="menu-section" id="bebidas"
+        role="tabpanel" aria-labelledby="tab-bebidas" hidden>
+
+        <h2 class="section-title">Bebidas propias</h2>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Sangría tinta</h3>
+                <span class="product-price">12,90 €</span>
+            </div>
+            <p class="product-description">Auténtica y refrescante sangría casera a base de vino tinto con el toque Moltapizza</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Sangría blanca</h3>
+                <span class="product-price">12,90 €</span>
+            </div>
+            <p class="product-description">No dejes de probar esta original receta, marca de la casa. Te encantará su suave combinación a base de vino blanco</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Agua de Valencia</h3>
+                <span class="product-price">13,90 €</span>
+            </div>
+            <p class="product-description">Receta tradicional valenciana. Una suave combinación de zumo de naranja y cava. Perfecta para acompañar tus pizzas</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Aperol Spritz</h3>
+                <span class="product-price">6,90 €</span>
+            </div>
+            <p class="product-description">El cocktail italiano por el que perderás la cabeza...</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Mango Spritz</h3>
+                <span class="product-price">6,90 €</span>
+            </div>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Peach Spritz</h3>
+                <span class="product-price">6,90 €</span>
+            </div>
+            <p class="product-description">Versión del Aperol con un toque de melocotón</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">Limoncello Spritz</h3>
+                <span class="product-price">6,90 €</span>
+            </div>
+            <p class="product-description">Cocktail a base de limoncello y proseco</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+    </section>
+
+    <!-- VINOS -->
+
+    <section class="menu-section" id="vinos"
+        role="tabpanel" aria-labelledby="tab-vinos" hidden>
+
+        <h2 class="section-title">Vinos</h2>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">BLANCO - Seducción</h3>
+                <span class="product-price">14,00 €</span>
+            </div>
+            <p class="product-description">Viura, Moscatel de Alejandría, dulce</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">BLANCO - Ramón Bilbao</h3>
+                <span class="product-price">17,00 €</span>
+            </div>
+            <p class="product-description">D.O. Rueda Verdejo</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">BLANCO - Marina Alta</h3>
+                <span class="product-price">14,50 €</span>
+            </div>
+            <p class="product-description">D.O. Alicante, Moscatel de Alejandría, semidulce</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">BLANCO - El marido de mi amiga</h3>
+                <span class="product-price">16,00 €</span>
+            </div>
+            <p class="product-description">D.O. Rioja, Tempranillo blanco, Malvasía y Suavignon blanc</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">BLANCO - Tarima Mediterráneo</h3>
+                <span class="product-price">16,00 €</span>
+            </div>
+            <p class="product-description">D.O. Alicante, Meseguera y Moscatel</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">TINTO - Cuatro Rayas</h3>
+                <span class="product-price">14,00 €</span>
+            </div>
+            <p class="product-description">D.O. Ribera del Duero joven</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">TINTO - Díaz Bayo Roble</h3>
+                <span class="product-price">15,00 €</span>
+            </div>
+            <p class="product-description">D.O. D.O. Ribera del Duero, Tempranillo</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">TINTO - Celeste Roble</h3>
+                <span class="product-price">16,00 €</span>
+            </div>
+            <p class="product-description">D.O. D.O. Ribera del Duero, Tempranillo</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">TINTO - Peique</h3>
+                <span class="product-price">18,00 €</span>
+            </div>
+            <p class="product-description">D.O. Bierzo, Mencía</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">TINTO - Mestizaje</h3>
+                <span class="product-price">19,00 €</span>
+            </div>
+            <p class="product-description">D.O.P. El Terrerazo, Bobal, Garnacha y Syrah</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">TINTO - Tarima Hill 2021</h3>
+                <span class="product-price">20,00 €</span>
+            </div>
+            <p class="product-description">D.O. Alicante, Monastrell</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">TINTO - Habla del Silencio</h3>
+                <span class="product-price">23,00 €</span>
+            </div>
+            <p class="product-description">IGP Extremadura, Syrah, Cabernet Sauvignon y Tempranillo</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+        <article class="product">
+            <div class="product-header">
+                <h3 class="product-name">TINTO - Ramón Bilbao Ed. Limitada 2021</h3>
+                <span class="product-price">23,00 €</span>
+            </div>
+            <p class="product-description">D.O. Rioja, Tempranillo</p>
+            <p class="product-allergens">Alérgenos: 11</p>
+        </article>
+
+    </section>
+
+    <!-- LEYENDA DE ALÉRGENOS -->
+
+    <section class="allergen-legend">
+        <h2>Leyenda de alérgenos</h2>
 
         <p>
-            VIERNES: 19,00h* - 23,00*h<br>
-
-            SÁBADO: 12,30*h - 15,30*h y
-            19,00h* - 00,00h<br>
-
-            DOMINGO: 12,30*h - 15:30*h y
-            19,00h* - 22,00h
+            1 - Gluten, cereales<br>
+            2 - Crustáceos<br>
+            3 - Huevos<br>
+            4 - Pescado<br>
+            5 - Cacahuete<br>
+            6 - Soja<br>
+            7 - Lácteos<br>
+            8 - Frutos de cáscara<br>
+            9 - Apio<br>
+            10 - Mostaza<br>
+            11 - Granos de sésamo<br>
+            12 - Sulfitos<br>
+            13 - Moluscos<br>
+            14 - Altramuces
         </p>
 
-        <p class="nota">
-            *apertura cocina: 13,00 / 20,00<br>
-
-            *cierre de cocina 15,00 / 22,30
+        <p class="box-note">
+            La caja adicional en restaurante tendrá un coste de 0,50 euros
         </p>
-
-        <p class="consumicion">
-            Consumición mínima de un plato
-            (entrante o pizza) y una bebida por persona.
-        </p>
-
     </section>
 
+</main>
 
-    <!-- =========================
-         CARTA
-    ========================= -->
+<!-- JAVASCRIPT: PESTAÑAS -->
 
-    <main class="carta" id="carta">
+<script>
+const tabButtons = document.querySelectorAll('.tab-button');
+const menuSections = document.querySelectorAll('.menu-section');
 
+tabButtons.forEach(button => {
+    button.addEventListener('click', () => {
 
-        <!-- PESTAÑAS -->
+        const target = button.dataset.tab;
 
-        <nav class="menu-tabs" role="tablist">
-
-            <button
-                class="tab-button active"
-                role="tab"
-                aria-selected="true"
-                aria-controls="entrantes"
-                id="tab-entrantes"
-                data-tab="entrantes"
-            >
-                Entrantes
-            </button>
-
-            <button
-                class="tab-button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="pizzas"
-                id="tab-pizzas"
-                data-tab="pizzas"
-            >
-                Pizzas
-            </button>
-
-            <button
-                class="tab-button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="postres"
-                id="tab-postres"
-                data-tab="postres"
-            >
-                Postres caseros
-            </button>
-
-            <button
-                class="tab-button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="bebidas"
-                id="tab-bebidas"
-                data-tab="bebidas"
-            >
-                Bebidas
-            </button>
-
-        </nav>
-
-
-        <!-- =========================
-             ENTRANTES
-        ========================= -->
-
-        <section
-            class="menu-section active"
-            id="entrantes"
-            role="tabpanel"
-            aria-labelledby="tab-entrantes"
-        >
-
-            <h2 class="section-title">Entrantes</h2>
-
-
-            <article class="product">
-
-                <div class="product-header">
-                    <h3 class="product-name">Burrata italiana</h3>
-                    <span class="product-price">12,50 €</span>
-                </div>
-
-                <p class="product-description">
-                    Burrata cremosa, tomate cherry,
-                    albahaca fresca y aceite de oliva.
-                </p>
-
-            </article>
-
-
-            <article class="product">
-
-                <div class="product-header">
-                    <h3 class="product-name">Patatas trufadas</h3>
-                    <span class="product-price">9,00 €</span>
-                </div>
-
-                <p class="product-description">
-                    Patatas crujientes con crema de trufa
-                    y parmesano.
-                </p>
-
-            </article>
-
-
-            <article class="product">
-
-                <div class="product-header">
-                    <h3 class="product-name">Focaccia de romero</h3>
-                    <span class="product-price">7,50 €</span>
-                </div>
-
-                <p class="product-description">
-                    Masa artesanal, romero fresco
-                    y aceite de oliva virgen extra.
-                </p>
-
-            </article>
-
-        </section>
-
-
-        <!-- =========================
-             PIZZAS
-        ========================= -->
-
-        <section
-            class="menu-section"
-            id="pizzas"
-            role="tabpanel"
-            aria-labelledby="tab-pizzas"
-            hidden
-        >
-
-            <h2 class="section-title">Pizzas</h2>
-
-
-            <article class="product">
-
-                <div class="product-header">
-                    <h3 class="product-name">Margherita</h3>
-                    <span class="product-price">11,00 €</span>
-                </div>
-
-                <p class="product-description">
-                    Tomate San Marzano, mozzarella
-                    fior di latte y albahaca.
-                </p>
-
-            </article>
-
-
-            <article class="product">
-
-                <div class="product-header">
-                    <h3 class="product-name">Diavola</h3>
-                    <span class="product-price">13,50 €</span>
-                </div>
-
-                <p class="product-description">
-                    Tomate, mozzarella, salami picante
-                    y un toque de aceite picante.
-                </p>
-
-            </article>
-
-
-            <article class="product">
-
-                <div class="product-header">
-                    <h3 class="product-name">Quattro Formaggi</h3>
-                    <span class="product-price">14,00 €</span>
-                </div>
-
-                <p class="product-description">
-                    Mozzarella, gorgonzola, taleggio
-                    y parmesano.
-                </p>
-
-            </article>
-
-        </section>
-
-
-        <!-- =========================
-             POSTRES CASEROS
-        ========================= -->
-
-        <section
-            class="menu-section"
-            id="postres"
-            role="tabpanel"
-            aria-labelledby="tab-postres"
-            hidden
-        >
-
-            <h2 class="section-title">Postres caseros</h2>
-
-
-            <article class="product">
-
-                <div class="product-header">
-                    <h3 class="product-name">Tiramisú</h3>
-                    <span class="product-price">6,50 €</span>
-                </div>
-
-                <p class="product-description">
-                    Receta tradicional italiana con café,
-                    mascarpone y cacao.
-                </p>
-
-            </article>
-
-
-            <article class="product">
-
-                <div class="product-header">
-                    <h3 class="product-name">Cheesecake</h3>
-                    <span class="product-price">6,00 €</span>
-                </div>
-
-                <p class="product-description">
-                    Tarta cremosa de queso con base
-                    de galleta.
-                </p>
-
-            </article>
-
-
-            <article class="product">
-
-                <div class="product-header">
-                    <h3 class="product-name">Brownie de chocolate</h3>
-                    <span class="product-price">6,50 €</span>
-                </div>
-
-                <p class="product-description">
-                    Brownie casero de chocolate
-                    con nueces.
-                </p>
-
-            </article>
-
-        </section>
-
-
-        <!-- =========================
-             BEBIDAS
-        ========================= -->
-
-        <section
-            class="menu-section"
-            id="bebidas"
-            role="tabpanel"
-            aria-labelledby="tab-bebidas"
-            hidden
-        >
-
-            <h2 class="section-title">Bebidas</h2>
-
-
-            <article class="product">
-
-                <div class="product-header">
-                    <h3 class="product-name">Agua mineral</h3>
-                    <span class="product-price">2,00 €</span>
-                </div>
-
-                <p class="product-description">
-                    Agua mineral natural de 500 ml.
-                </p>
-
-            </article>
-
-
-            <article class="product">
-
-                <div class="product-header">
-                    <h3 class="product-name">Refrescos</h3>
-                    <span class="product-price">2,50 €</span>
-                </div>
-
-                <p class="product-description">
-                    Refrescos variados.
-                </p>
-
-            </article>
-
-
-            <article class="product">
-
-                <div class="product-header">
-                    <h3 class="product-name">Cerveza</h3>
-                    <span class="product-price">3,00 €</span>
-                </div>
-
-                <p class="product-description">
-                    Cerveza nacional.
-                </p>
-
-            </article>
-
-        </section>
-
-
-    </main>
-
-
-    <!-- =========================
-         JAVASCRIPT: PESTAÑAS
-    ========================= -->
-
-    <script>
-
-        const tabButtons = document.querySelectorAll('.tab-button');
-
-        const menuSections = document.querySelectorAll('.menu-section');
-
-
-        tabButtons.forEach(button => {
-
-            button.addEventListener('click', () => {
-
-                const target = button.dataset.tab;
-
-
-                // Desactivar todas las pestañas
-
-                tabButtons.forEach(tab => {
-
-                    tab.classList.remove('active');
-
-                    tab.setAttribute('aria-selected', 'false');
-
-                });
-
-
-                // Ocultar todas las secciones
-
-                menuSections.forEach(section => {
-
-                    section.classList.remove('active');
-
-                    section.hidden = true;
-
-                });
-
-
-                // Activar pestaña seleccionada
-
-                button.classList.add('active');
-
-                button.setAttribute('aria-selected', 'true');
-
-
-                // Mostrar sección correspondiente
-
-                const selectedSection = document.getElementById(target);
-
-                selectedSection.classList.add('active');
-
-                selectedSection.hidden = false;
-
-            });
-
+        tabButtons.forEach(tab => {
+            tab.classList.remove('active');
+            tab.setAttribute('aria-selected', 'false');
         });
 
-    </script>
+        menuSections.forEach(section => {
+            section.classList.remove('active');
+            section.hidden = true;
+        });
 
+        button.classList.add('active');
+        button.setAttribute('aria-selected', 'true');
+
+        const selectedSection = document.getElementById(target);
+        selectedSection.classList.add('active');
+        selectedSection.hidden = false;
+    });
+});
+</script>
 
 </body>
-
 </html>
