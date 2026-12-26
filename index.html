@@ -2,7 +2,11 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffde00" />
     <meta name="color-scheme" content="light" />
     <title>Moltapizza</title>
     <style>
@@ -43,6 +47,19 @@
       }
       html {
         scroll-behavior: smooth;
+        background-color: var(--amarillo);
+      }
+      /* ZONA SUPERIOR DEL MOVIL: SIEMPRE AMARILLA */
+      html::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: env(safe-area-inset-top, 0px);
+        background-color: #ffde00;
+        z-index: 2147483647;
+        pointer-events: none;
       }
       body {
         background-color: var(--amarillo);
